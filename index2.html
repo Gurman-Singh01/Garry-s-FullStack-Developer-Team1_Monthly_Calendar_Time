@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automatic Monthly Calendar</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #2303af, #d10909);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .calendar {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      text-align: center;
+      width: 330px;
+    }
+    .header {
+      font-size: 1.6em;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    .day-name {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .days div {
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .days div.today {
+      background: #ffffff;
+      color: #1e90ff;
+      font-weight: bold;
+      border: 2px solid #00bfff;
+    }
+    .time {
+      margin-top: 15px;
+      font-size: 1.2em;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+    <header style="background-color: rgb(204, 0, 255);color: gold;">
+        <h1>GARRY'S FULL STACK DEVELOPER'S TEAM PRESENTS<br>
+            - AUTOMATIC DATE & TIME CALENDAR
+    </header><br><br><br>
+    <br>
+  <div class="calendar">
+    <div class="header" id="monthYear">Loading...</div>
+    <div class="day-name">
+      <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
+      <div>Thu</div><div>Fri</div><div>Sat</div>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="time" id="time"></div>
+  </div>
+
+  <script>
+    function generateCalendar() {
+      const now = new Date();
+      const month = now.getMonth();
+      const year = now.getFullYear();
+
+      const monthNames = [
+        "January","February","March","April","May","June",
+        "July","August","September","October","November","December"
+      ];
+
+      document.getElementById("monthYear").textContent = `${monthNames[month]} ${year}`;
+
+      const daysContainer = document.getElementById("days");
+      daysContainer.innerHTML = "";
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const totalDays = new Date(year, month + 1, 0).getDate();
+      const today = now.getDate();
+
+      // Empty cells before first day
+      for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement("div");
+        daysContainer.appendChild(blank);
+      }
+
+      // Create day cells
+      for (let d = 1; d <= totalDays; d++) {
+        const day = document.createElement("div");
+        day.textContent = d;
+        if (d === today) {
+          day.classList.add("today");
+        }
+        daysContainer.appendChild(day);
+      }
+    }
+
+    function updateTime() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      document.getElementById("time").textContent = `Time: ${hours}:${minutes}:${seconds}`;
+    }
+
+    generateCalendar();
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    // Auto update calendar at midnight
+    setInterval(() => {
+      const now = new Date();
+      if (now.getHours() === 0 && now.getMinutes() === 0 && now.getSeconds() < 2) {
+        generateCalendar();
+      }
+    }, 1000);
+  </script>
+  <footer style="background-color: red;color: gold;margin-top: 10rem;">
+    <h2>Developed & Created By :- Garry's Developers Team</h2>
+    <h3>Owner:-GURMAN SINGH</h3>
+  </footer>
+</body>
+</html>
